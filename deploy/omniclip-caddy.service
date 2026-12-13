@@ -1,0 +1,21 @@
+[Unit]
+Description=Caddy reverse proxy for OmniClip (public HTTPS, Let's Encrypt via sslip.io)
+After=network-online.target omniclip-web.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=omniclip
+Group=omniclip
+ExecStart=/usr/local/bin/caddy run --config /opt/omniclip/deploy/Caddyfile --adapter caddyfile
+ExecReload=/usr/local/bin/caddy reload --config /opt/omniclip/deploy/Caddyfile --adapter caddyfile
+Restart=always
+RestartSec=5
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+LimitNOFILE=1048576
+Environment=XDG_DATA_HOME=/var/lib/caddy
+Environment=XDG_CONFIG_HOME=/var/lib/caddy
+
+[Install]
+WantedBy=multi-user.target

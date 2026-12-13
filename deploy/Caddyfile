@@ -1,0 +1,31 @@
+niaga-omniclip.43.173.53.207.sslip.io {
+	encode zstd gzip
+
+	handle /health {
+		reverse_proxy 127.0.0.1:9120
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:9120
+	}
+
+	handle {
+		respond "OmniClip API" 200
+	}
+}
+
+n8n.43.173.53.207.sslip.io {
+	encode zstd gzip
+
+	# The forward bridge calls n8n over loopback, so the webhook paths never need
+	# to be reachable from the internet. Closing them stops strangers from
+	# triggering renders or Telegram messages through the public hostname.
+	@webhooks path /webhook/* /webhook-test/* /webhook-waiting/*
+	handle @webhooks {
+		respond "Not found" 404
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:5678
+	}
+}

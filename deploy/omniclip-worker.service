@@ -1,0 +1,23 @@
+[Unit]
+Description=OmniClip render/analyze worker (arq)
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=omniclip
+Group=omniclip
+WorkingDirectory=/opt/omniclip
+EnvironmentFile=/opt/omniclip/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/omniclip/.venv/bin/arq omniclip.worker.WorkerSettings
+Restart=always
+RestartSec=10
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

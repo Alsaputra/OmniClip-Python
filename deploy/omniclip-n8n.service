@@ -1,0 +1,26 @@
+[Unit]
+Description=n8n workflow automation for OmniClip
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=n8n
+Group=n8n
+WorkingDirectory=/opt/n8n
+Environment=HOME=/opt/n8n
+EnvironmentFile=/opt/n8n/.env
+ExecStart=/opt/n8n/.npm-global/bin/n8n start
+Restart=always
+RestartSec=10
+# The box has 2 vCPU / 2 GB plus swap; keep n8n from crowding the ffmpeg worker.
+MemoryMax=700M
+CPUQuota=60%
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target

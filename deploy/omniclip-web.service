@@ -1,0 +1,20 @@
+[Unit]
+Description=OmniClip web API (FastAPI)
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=omniclip
+Group=omniclip
+WorkingDirectory=/opt/omniclip
+EnvironmentFile=/opt/omniclip/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/omniclip/.venv/bin/uvicorn omniclip.app:app --host 127.0.0.1 --port 9120 --workers 1 --proxy-headers
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

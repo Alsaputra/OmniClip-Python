@@ -1,0 +1,16 @@
+[Unit]
+Description=OmniClip Telegram webhook sync (follows the cloudflared hostname)
+After=network-online.target omniclip-tunnel.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=omniclip
+WorkingDirectory=/opt/omniclip
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/omniclip/.venv/bin/python /opt/omniclip/scripts/webhook_sync.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
